@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<title>草繩</title>
+<meta name="claude:search" content="草繩: a first-person 3D horror game in Traditional Chinese, set in an old house on the coast of Changhua, Taiwan, on the night of a rope-sending ritual. The player walks through the same dark house seven times with a flashlight, reads notes, and must not look back. Photorealistic dark visuals, spatial sound, sudden shocks, two endings. Taiwanese ghost story, P.T.-like corridor game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="author" content="HugoUno">
+<meta name="copyright" content="© 2026 HugoUno。保留所有權利。">
+<meta name="theme-color" content="#060504">
+<meta name="description" content="今晚庄裡送肉粽，不要回頭。免費的第一人稱台灣民俗恐怖遊戲：1 間老房子、7 個時辰、2 個結局。不用下載，打開瀏覽器就能玩。內有突然的巨響和驚嚇畫面。">
+<link rel="canonical" href="https://hugouno.github.io/straw-rope/">
+<link rel="icon" type="image/png" href="assets/img/icon.png">
+<link rel="apple-touch-icon" href="assets/img/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="草繩">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://hugouno.github.io/straw-rope/">
+<meta property="og:title" content="草繩：台灣民俗恐怖遊戲，瀏覽器直接玩">
+<meta property="og:description" content="今晚庄裡送肉粽，不要回頭。免費的第一人稱台灣民俗恐怖遊戲：1 間老房子、7 個時辰、2 個結局。不用下載，打開瀏覽器就能玩。內有突然的巨響和驚嚇畫面。">
+<meta property="og:image" content="https://hugouno.github.io/straw-rope/assets/img/cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="手電筒照著老房子的走廊，地上有一條草繩">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="c" aria-label="遊戲畫面"></canvas>
+<section id="warn" class="screen on">
+<div class="col">
+<h1>開始之前</h1>
+<p>這是恐怖遊戲，建議 15 歲以上再玩。遊戲中有突然的巨響、閃光和驚嚇畫面。</p>
+<p>故事取材自民俗「送肉粽」，背景和自殺有關，也提到家人的排斥。遊戲不會呈現方法或過程。如果你需要找人談談，可以撥打安心專線 1925（24 小時）。</p>
+<p>如果你有心臟病、癲癇，或懷孕中，請不要玩。</p>
+<p class="dim">故事、村莊和人物都是虛構的，圖片和人聲由 AI 產生。</p>
+<label class="check"><input type="checkbox" id="calm"> 降低閃光</label>
+<button id="ok" disabled>載入中　<span id="pct">0</span>%</button>
+</div>
+</section>
+<section id="sign" class="screen">
+<form class="col" id="signf" autocomplete="off">
+<h1>簽到簿</h1>
+<p>進門之前，請寫下你的名字。</p>
+<input id="name" maxlength="6" aria-label="你的名字" enterkeyhint="done">
+<p class="dim">名字只留在你的瀏覽器，不會送到任何地方。</p>
+<button>簽名</button>
+</form>
+</section>
+<section id="ear" class="screen">
+<div class="col">
+<h1>戴上耳機</h1>
+<p>請把音量調到剛好聽得見這句悄悄話。聲音會先在左邊，再到右邊。</p>
+<label class="range">音量 <input type="range" id="vol0" min="0" max="1.4" step=".01" value="1"></label>
+<div id="micbox" hidden>
+<label class="check"><input type="checkbox" id="mic"> 讓她聽見你（開啟麥克風）</label>
+<p class="dim" id="micnote">頁面只判斷音量大小，不錄音，也不送出。請用有線耳機，藍牙耳機的音質會變差。</p>
+</div>
+<div class="row"><button id="again" class="ghost">再聽一次</button><button id="heard">聽得見</button></div>
+</div>
+</section>
+<section id="title" class="screen">
+<div class="mark"><b>草</b><b>繩</b></div>
+<div class="menu">
+<p class="tag" id="tag">今晚庄裡送肉粽。<br>你不應該回來。</p>
+<button id="start">進門</button>
+<button id="cont" class="ghost" hidden></button>
+<button id="opt" class="ghost">設定</button>
+<p class="dim">大約 10 到 15 分鐘。關燈，一個人玩。</p>
+<p class="dim fine">© 2026 HugoUno。歡迎分享連結，請勿轉載或販售。</p>
+</div>
+</section>
+<div id="hud">
+<div id="dot"></div>
+<div id="act"></div>
+<div id="goal"></div>
+<div id="cap"></div>
+<div id="hour"></div>
+<div id="stick"><i></i></div>
+<button id="tuse" aria-label="互動">互動</button>
+<button id="tpause" aria-label="暫停">Ⅱ</button>
+</div>
+<section id="paper" class="screen"><div class="sheet"><div id="ptext"></div></div><p class="hint">按 E 或點一下，收起來</p></section>
+<section id="pause" class="screen">
+<div class="col">
+<h1 id="ph">暫停</h1>
+<label class="range">音量 <input type="range" id="vol" min="0" max="1.4" step=".01" value="1"></label>
+<label class="range">視角速度 <input type="range" id="sens" min=".3" max="2.4" step=".05" value="1"></label>
+<label class="check"><input type="checkbox" id="calm2"> 降低閃光</label>
+<div class="row"><button id="resume">繼續</button><button id="quit" class="ghost">回到標題</button></div>
+</div>
+</section>
+<section id="end" class="screen">
+<img id="eimg" alt="">
+<div class="fin"><h1 id="eh"></h1><div id="et"></div>
+<dl id="stats"></dl>
+<div class="row"><button id="re">再進門一次</button><button id="ti" class="ghost">回到標題</button></div>
+</div>
+</section>
+<noscript>這個遊戲需要 JavaScript。</noscript>
+<script type="module" src="game.js" onerror="document.getElementById('ok').textContent='載入失敗，請檢查網路，再重新整理'"></script>
+</body>
+</html>
