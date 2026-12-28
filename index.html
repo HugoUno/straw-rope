@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#060504">
 <meta name="description" content="今晚庄裡送肉粽，不要回頭。免費的第一人稱台灣民俗恐怖遊戲：1 間老房子、7 個時辰、2 個結局。不用下載，打開瀏覽器就能玩。內有突然的巨響和驚嚇畫面。">
 <link rel="canonical" href="https://hugouno.github.io/straw-rope/">
+<link rel="alternate" hreflang="zh-Hant" href="https://hugouno.github.io/straw-rope/">
+<link rel="alternate" hreflang="en" href="https://hugouno.github.io/straw-rope/en/">
+<link rel="alternate" hreflang="ja" href="https://hugouno.github.io/straw-rope/ja/">
 <link rel="icon" type="image/png" href="assets/img/icon.png">
 <link rel="apple-touch-icon" href="assets/img/icon.png">
 <meta property="og:type" content="website">
@@ -26,7 +29,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap">
-<link rel="stylesheet" href="game.css?v=9695e895">
+<link rel="stylesheet" href="game.css?v=cd0fc266">
 </head>
 <body>
 <canvas id="c" aria-label="遊戲畫面"></canvas>
@@ -36,7 +39,7 @@
 <p>這是恐怖遊戲，建議 15 歲以上再玩。遊戲中有突然的巨響、閃光和驚嚇畫面。</p>
 <p>故事取材自民俗「送肉粽」，背景和自殺有關，也提到家人的排斥。遊戲不會呈現方法或過程。如果你需要找人談談，可以撥打安心專線 1925（24 小時）。</p>
 <p>如果你有心臟病、癲癇，或懷孕中，請不要玩。</p>
-<p class="dim">故事、村莊和人物都是虛構的，圖片和人聲由 AI 產生。這個網頁會匿名計算遊玩和點擊次數。</p>
+<p class="dim">故事、村莊和人物都是虛構的，圖片和人聲由 AI 產生。這個網頁會匿名計算遊玩進度和點擊次數。</p>
 <label class="check"><input type="checkbox" id="calm"> 降低閃光</label>
 <button id="ok" disabled>載入中　<span id="pct">0</span>%</button>
 </div>
@@ -100,7 +103,7 @@
 <div class="row"><button id="re">再進門一次</button><button id="ti" class="ghost">回到標題</button></div>
 </div>
 </section>
-<noscript>這個遊戲需要 JavaScript。</noscript>
-<script type="module" src="game.js?v=09e90e74" onerror="document.getElementById('ok').textContent='載入失敗，請檢查網路，再重新整理'"></script>
+<noscript>這個遊戲需要 JavaScript。This game needs JavaScript.</noscript>
+<script type="module" src="game.js?v=b9b8e6dc" onerror="document.getElementById('ok').textContent={ja:'読み込めませんでした。再読み込みしてください',zh:'載入失敗，請檢查網路，再重新整理'}[navigator.language.slice(0,2)]||'Loading failed. Please reload'"></script>
 </body>
 </html>
